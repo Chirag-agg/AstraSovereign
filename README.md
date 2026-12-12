@@ -446,7 +446,7 @@ Get-NetTCPConnection -State Established |
 ## Credits
 
 Built by **Chirag Aggarwal**, **Daksh Goel**, **Raunit Gandhi**, **Archisha Sharma**, **Rohit Sharma**, **Aniket Verma**
-** for Smart India Hackathon 2026, Problem Statement 26117 (Mangalore Refinery and Petrochemicals Limited). The full contributor list is in the git history.
+ for Smart India Hackathon 2026, Problem Statement 26117 (Mangalore Refinery and Petrochemicals Limited). The full contributor list is in the git history.
 
 Runs on open-weight models served locally through Ollama. No model weights are redistributed in this repository; each remains under its own license.
 
