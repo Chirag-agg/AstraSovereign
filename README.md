@@ -458,7 +458,7 @@ Released under the MIT License. See [LICENSE](LICENSE).
 ```
 MIT License
 
-Copyright (c) 2026 Chirag Aggarwal
+Copyright (c) 2026 Chirag Aggarwal, Daksh Goel, Raunit Gandhi, Archisha Sharma, Rohit Sharma, Aniket Verma
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
