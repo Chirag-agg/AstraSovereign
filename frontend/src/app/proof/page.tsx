@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { PUBLIC_SITE } from "@/lib/site";
 import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 import { PAGE, Eyebrow, HairlineCard, MetricTile, PulseDot } from "@/components/landing/atoms";
@@ -280,7 +281,7 @@ export default function ProofPage() {
                 View benchmarks
               </LiquidCarveButton>
               <LiquidCarveButton variant="ghost" size="lg" href="/?login=1">
-                Enter the workbench
+                {PUBLIC_SITE ? "Run it yourself" : "Enter the workbench"}
               </LiquidCarveButton>
             </div>
           </div>

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { AstraWordmark } from "@/components/brand/AstraMark";
 import { PAGE } from "@/components/landing/atoms";
+import { PUBLIC_SITE, REPO_URL } from "@/lib/site";
 import { MEASURED_AT, MEASURED_REF } from "@/lib/metrics";
 
 export function LandingFooter() {
@@ -57,7 +58,7 @@ export function LandingFooter() {
                 {(links as { label: string; href: string }[]).map((link) => (
                   <li key={link.label} style={{ padding: "5px 0" }}>
                     <Link
-                      href={link.href}
+                      href={PUBLIC_SITE && link.href === "/?login=1" ? `${REPO_URL}#getting-started` : link.href}
                       style={{ fontSize: 14, color: "var(--granite)", textDecoration: "none" }}
                       className="hover:text-[var(--bone)] transition-colors"
                     >

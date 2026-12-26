@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { PUBLIC_SITE, siteHref } from "@/lib/site";
 import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 import { PAGE, Eyebrow, HairlineCard } from "@/components/landing/atoms";
@@ -30,7 +31,7 @@ const DELIVERABLES = [
 export default function DeliverablesPage() {
   const onEnter = () => {
     if (typeof window !== "undefined") {
-      window.location.href = "/?login=1";
+      window.location.href = siteHref("/?login=1");
     }
   };
 
@@ -177,7 +178,7 @@ export default function DeliverablesPage() {
                 Explore pipeline
               </LiquidCarveButton>
               <LiquidCarveButton variant="ghost" size="lg" href="/?login=1">
-                Enter the workbench
+                {PUBLIC_SITE ? "Run it yourself" : "Enter the workbench"}
               </LiquidCarveButton>
             </div>
           </div>

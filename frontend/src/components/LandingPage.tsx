@@ -1,5 +1,6 @@
 "use client";
 
+import { PUBLIC_SITE, withBase } from "@/lib/site";
 import React from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
@@ -129,7 +130,7 @@ function Hero({ onEnter }: { onEnter: () => void }) {
 
             <div data-hero-step className="mt-9 flex flex-wrap items-center gap-3">
               <LiquidCarveButton variant="bone" size="lg" arrow onClick={onEnter}>
-                Enter the workbench
+                {PUBLIC_SITE ? "Run it yourself" : "Enter the workbench"}
               </LiquidCarveButton>
               <LiquidCarveButton variant="ghost" size="lg" href="/proof">
                 Read the proof
@@ -314,7 +315,7 @@ export default function LandingPage({ onEnter }: LandingPageProps) {
     {
       title: "Benchmarks",
       href: "/benchmarks",
-      badge: "819 Tests",
+      badge: "829 Tests",
       lede: "Complete engineering board: air-gapped test coverage, model execution speeds, hardware residency, and system resource metrics.",
     },
     {
@@ -453,7 +454,7 @@ export default function LandingPage({ onEnter }: LandingPageProps) {
                 written once to disk on first start and never travels.
               </p>
               <LiquidCarveButton variant="carve" size="xl" onClick={onEnter} className="w-full max-w-[880px]">
-                Enter the workbench
+                {PUBLIC_SITE ? "Run it yourself" : "Enter the workbench"}
               </LiquidCarveButton>
               <span className="font-mono" style={{ fontSize: 11, color: "var(--graphite)" }}>
                 Move the pointer across it.
@@ -470,7 +471,7 @@ export default function LandingPage({ onEnter }: LandingPageProps) {
             Built for the people who do the work
           </span>
         </div>
-        <CrowdCanvas src="/images/peeps/all-peeps.png" rows={15} cols={7} className="absolute bottom-0 h-full w-full" />
+        <CrowdCanvas src={withBase("/images/peeps/all-peeps.png")} rows={15} cols={7} className="absolute bottom-0 h-full w-full" />
         <div
           className="pointer-events-none absolute inset-x-0 top-0"
           style={{ height: 180, background: "linear-gradient(to bottom, var(--canvas), transparent)" }}

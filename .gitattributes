@@ -6,3 +6,6 @@
 *.docx binary
 *.xlsx binary
 *.pptx binary
+
+# Vendored so PowerPoint export works on an air-gapped machine (see .gitignore).
+presentation/node_modules/** linguist-vendored

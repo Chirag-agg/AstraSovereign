@@ -23,8 +23,8 @@ export interface VerifiedMetric {
   tone?: "neutral" | "positive" | "caution";
 }
 
-/** Measured 2026-09-20 on branch fix/model-routing-and-compute-verification. */
-export const MEASURED_AT = "2026-09-27";
+/** Re-counted with scripts/verify-metrics.mjs. Benchmarks keep their own dates. */
+export const MEASURED_AT = "2026-12-26";
 export const MEASURED_REF = "master";
 
 export const HEADLINE_METRICS: VerifiedMetric[] = [
@@ -37,14 +37,14 @@ export const HEADLINE_METRICS: VerifiedMetric[] = [
   },
   {
     label: "Backend tests",
-    value: "819",
+    value: "829",
     unit: "functions",
-    source: "grep -c 'def test_' backend/tests/*.py — 76 files (2026-09-26; 766 collected)",
+    source: "grep -c 'def test_' backend/tests/*.py — 77 files (2026-12-26)",
     tone: "positive",
   },
   {
     label: "Agent tools",
-    value: "12",
+    value: "14",
     unit: "local only",
     source: "BaseTool subclasses in backend/app/services/tools.py",
   },
@@ -60,13 +60,13 @@ export const HEADLINE_METRICS: VerifiedMetric[] = [
 export const SYSTEM_METRICS: VerifiedMetric[] = [
   {
     label: "Backend Python",
-    value: "20,698",
+    value: "22,193",
     unit: "lines",
     source: "wc -l backend/app/**/*.py",
   },
   {
     label: "HTTP routes",
-    value: "41",
+    value: "42",
     unit: "endpoints",
     source: "@router decorators in backend/app/api/*.py",
   },
@@ -204,6 +204,8 @@ export const TOOL_SURFACE = [
   "document_search",
   "read_document",
   "document_exact_search",
+  "recall_work",
+  "generate_refinery_figures",
   "pid_diagram_qa",
   "document_vision",
   "document_generation",

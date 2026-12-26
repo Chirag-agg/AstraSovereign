@@ -6,6 +6,7 @@ import React from "react";
 import Link from "next/link";
 import { AstraWordmark } from "@/components/brand/AstraMark";
 import { LiquidCarveButton } from "@/components/ui/liquid-carve-button";
+import { siteHref, PUBLIC_SITE } from "@/lib/site";
 import { PAGE } from "@/components/landing/atoms";
 
 export interface LandingNavProps {
@@ -25,7 +26,7 @@ export function LandingNav({ currentPath = "/", onEnter }: LandingNavProps) {
     if (onEnter) {
       onEnter();
     } else if (typeof window !== "undefined") {
-      window.location.href = "/?login=1";
+      window.location.href = siteHref("/?login=1");
     }
   };
 
@@ -89,7 +90,7 @@ export function LandingNav({ currentPath = "/", onEnter }: LandingNavProps) {
             onClick={handleLoginClick}
             className="ml-auto md:ml-0"
           >
-            Log in
+            {PUBLIC_SITE ? "Run it yourself" : "Log in"}
           </LiquidCarveButton>
         </div>
       </div>

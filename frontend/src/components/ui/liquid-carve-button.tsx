@@ -1,5 +1,6 @@
 "use client";
 
+import { siteHref } from "@/lib/site";
 import * as React from "react";
 import { gsap } from "gsap";
 import { cn } from "@/lib/utils";
@@ -183,7 +184,7 @@ export function LiquidCarveButton({
 
   if (href) {
     return (
-      <a href={href} {...shared}>
+      <a href={siteHref(href)} {...shared}>
         {inner}
       </a>
     );

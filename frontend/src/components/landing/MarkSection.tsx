@@ -122,8 +122,8 @@ interface CornerStat {
 const STATS: CornerStat[] = [
   { label: "Cloud egress", value: "0 bytes", corner: "tl" },
   { label: "Routed models", value: "5", corner: "tr", count: 5 },
-  { label: "Agent tools", value: "12", corner: "bl", count: 12 },
-  { label: "Backend tests", value: "819", corner: "br", count: 819 },
+  { label: "Agent tools", value: "14", corner: "bl", count: 14 },
+  { label: "Backend tests", value: "829", corner: "br", count: 829 },
 ];
 
 const CORNER_STYLE: Record<CornerStat["corner"], React.CSSProperties> = {

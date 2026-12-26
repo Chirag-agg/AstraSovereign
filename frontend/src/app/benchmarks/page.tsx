@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { PUBLIC_SITE } from "@/lib/site";
 import LandingNav from "@/components/landing/LandingNav";
 import LandingFooter from "@/components/landing/LandingFooter";
 import { PAGE, Eyebrow, MetricTile, HairlineCard } from "@/components/landing/atoms";
@@ -47,7 +48,7 @@ export default function BenchmarksPage() {
               Core Performance & Accuracy Matrix
             </span>
             <span className="font-mono" style={{ fontSize: 11, color: "var(--graphite)" }}>
-              {MEASURED_REF} · {MEASURED_AT}
+              Repository counts: {MEASURED_REF}, {MEASURED_AT}
             </span>
           </div>
 
@@ -173,7 +174,7 @@ export default function BenchmarksPage() {
                 Explore deliverables
               </LiquidCarveButton>
               <LiquidCarveButton variant="ghost" size="lg" href="/?login=1">
-                Enter the workbench
+                {PUBLIC_SITE ? "Run it yourself" : "Enter the workbench"}
               </LiquidCarveButton>
             </div>
           </div>

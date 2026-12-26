@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 
+import { PUBLIC_SITE, siteHref } from "@/lib/site";
 import Sidebar from "@/components/workbench/Sidebar";
 import TopBar from "@/components/workbench/TopBar";
 import CommandCenter from "@/components/workbench/CommandCenter";
@@ -813,7 +814,7 @@ export default function WorkbenchPage() {
     try {
       const isAuthed = DEMO_MODE || window.sessionStorage.getItem("sovereign.session") === "1";
       setAuthed(isAuthed);
-      if (!isAuthed && typeof window !== "undefined" && window.location.search.includes("login=1")) {
+      if (!isAuthed && typeof window !== "undefined" && !PUBLIC_SITE && window.location.search.includes("login=1")) {
         setShowLogin(true);
       }
     } catch {
@@ -840,7 +841,10 @@ export default function WorkbenchPage() {
       );
     }
 
-    return <LandingPage onEnter={() => setShowLogin(true)} />;
+    return <LandingPage onEnter={() => {
+      if (PUBLIC_SITE) window.location.href = siteHref("/?login=1");
+      else setShowLogin(true);
+    }} />;
   }
 
   const signOut = () => {
